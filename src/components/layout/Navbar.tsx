@@ -21,6 +21,7 @@ import {
   Users,
   BookOpen,
   ChevronRight,
+  ClipboardCheck,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/utils";
@@ -93,6 +94,7 @@ export function Navbar() {
     { name: "Services", href: "/services", dropdownType: "services" },
     { name: "Who We Serve", href: "/who-we-serve" },
     { name: "Blog", href: "/blog" },
+    { name: "Inspection Report", href: "/inspection-report" },
   ];
 
   return (
@@ -103,7 +105,7 @@ export function Navbar() {
       >
         Skip to main content
       </a>
-      <header className="fixed top-0 left-0 right-0 z-40">
+      <header className="fixed top-0 left-0 right-0 z-40 print:hidden">
         {/* Top Info & Social Bar */}
         <div
           className={cn(
@@ -598,6 +600,33 @@ export function Navbar() {
                       <BookOpen className="w-4 h-4" />
                     </div>
                     <span className="text-sm font-semibold tracking-wide">Blog & Guides</span>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+                </Link>
+
+                {/* Inspection Report Item */}
+                <Link
+                  href="/inspection-report"
+                  onClick={() => setIsMobileOpen(false)}
+                  className={cn(
+                    "group flex items-center justify-between px-3.5 py-2.5 rounded-xl transition-all duration-200 border",
+                    pathname === "/inspection-report"
+                      ? "bg-gradient-to-r from-[#E11D2E]/20 to-transparent border-[#E11D2E]/40 text-white font-bold"
+                      : "border-transparent text-slate-200 hover:text-white hover:bg-white/[0.08]"
+                  )}
+                >
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={cn(
+                        "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
+                        pathname === "/inspection-report"
+                          ? "bg-[#E11D2E] text-white shadow-md shadow-red-500/30"
+                          : "bg-white/10 text-slate-300 group-hover:bg-[#E11D2E]/20 group-hover:text-red-400"
+                      )}
+                    >
+                      <ClipboardCheck className="w-4 h-4" />
+                    </div>
+                    <span className="text-sm font-semibold tracking-wide">Inspection Report</span>
                   </div>
                   <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
                 </Link>

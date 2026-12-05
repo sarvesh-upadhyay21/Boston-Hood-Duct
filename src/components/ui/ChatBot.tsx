@@ -169,7 +169,7 @@ export function ChatBot() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[110]">
+    <div className="fixed bottom-4 right-4 sm:bottom-5 sm:right-5 z-[110] print:hidden">
       {/* Floating Toggle Button */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}

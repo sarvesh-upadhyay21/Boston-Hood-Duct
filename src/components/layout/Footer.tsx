@@ -40,6 +40,7 @@ const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Who We Serve", href: "/who-we-serve" },
   { name: "Fire Safety Blog", href: "/blog" },
+  { name: "Inspection Report", href: "/inspection-report" },
   { name: "MA Service Areas", href: "/#service-areas" },
 ];
 
@@ -80,7 +81,7 @@ export function Footer() {
   const currentYear = 2026;
 
   return (
-    <footer className="relative overflow-hidden border-t border-[#1e3a5f] bg-gradient-to-br from-[#071d38] via-[#0b2447] to-[#112d52] text-slate-200">
+    <footer className="relative overflow-hidden border-t border-[#1e3a5f] bg-gradient-to-br from-[#071d38] via-[#0b2447] to-[#112d52] text-slate-200 print:hidden">
 
       {/* Background Effects */}
       <div className="pointer-events-none absolute -top-40 right-0 h-96 w-96 rounded-full bg-red-500/[0.12] blur-[120px]" />
