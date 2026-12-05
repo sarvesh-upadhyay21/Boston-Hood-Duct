@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Calendar, Clock, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -58,6 +59,18 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               {post.readTime}
             </span>
           </div>
+          {post.image && (
+            <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-900 shadow-lg sm:rounded-3xl">
+              <Image
+                src={post.image}
+                alt={post.title}
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 896px"
+                className="object-cover"
+              />
+            </div>
+          )}
         </div>
       </header>
 

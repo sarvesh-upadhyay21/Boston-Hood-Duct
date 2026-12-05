@@ -14,7 +14,7 @@ export const blogPosts: BlogPost[] = [
       name: "David Sullivan",
       role: "Lead Certified Hood Cleaning Specialist"
     },
-    image: serviceImages.kitchenHood,
+    image: serviceImages.blogNfpa96,
     tags: ["Restaurant Hood Cleaning", "Grease Duct Cleaning", "Rooftop Exhaust Fans", "NFPA 96", "Massachusetts Fire Code"],
     content: [
       "Restaurant Hood Cleaning | Grease Duct Cleaning | Rooftop Exhaust Fans | NFPA 96 & Massachusetts Fire Code",
@@ -176,7 +176,7 @@ export const blogPosts: BlogPost[] = [
       name: "David Sullivan",
       role: "Lead Certified Hood Cleaning Specialist"
     },
-    image: serviceImages.kitchenHood,
+    image: serviceImages.blogWarningSigns,
     tags: ["Commercial Kitchen Hood Cleaning", "Grease Duct Cleaning", "NFPA 96", "Boston", "527 CMR 1.00"],
     content: [
       "A dirty commercial kitchen exhaust system is more than a maintenance concern—it can become a serious fire hazard.",
