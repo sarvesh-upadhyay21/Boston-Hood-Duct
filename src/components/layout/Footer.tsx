@@ -40,7 +40,6 @@ const quickLinks = [
   { name: "About Us", href: "/about" },
   { name: "Who We Serve", href: "/who-we-serve" },
   { name: "Fire Safety Blog", href: "/blog" },
-  { name: "Inspection Report", href: "/inspection-report" },
   { name: "MA Service Areas", href: "/#service-areas" },
 ];
 
