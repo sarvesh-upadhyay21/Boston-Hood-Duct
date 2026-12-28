@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "@/data/blog";
+import { serviceAreaLocations, serviceAreaRegions } from "@/data/serviceAreas";
 
 export const dynamic = "force-static";
 
@@ -13,6 +14,26 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 0.7,
   }));
+  const serviceAreaUrls: MetadataRoute.Sitemap = [
+    {
+      url: `${baseUrl}/service-areas/`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    ...serviceAreaRegions.map((region) => ({
+      url: `${baseUrl}/service-areas/${region.slug}/`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    })),
+    ...serviceAreaLocations.map((location) => ({
+      url: `${baseUrl}/service-areas/${location.slug}/`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: location.phase === 1 ? 0.7 : 0.6,
+    })),
+  ];
 
   return [
     {
@@ -52,5 +73,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     ...blogUrls,
+    ...serviceAreaUrls,
   ];
 }

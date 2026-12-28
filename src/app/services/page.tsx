@@ -23,6 +23,7 @@ import {
 import { CtaBanner } from "@/components/home/CtaBanner";
 import { serviceImages } from "@/data/serviceImages";
 import { HeroBanner } from "@/components/ui/HeroBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Commercial Hood, HVAC Air Duct & Dryer Vent Cleaning",
@@ -50,6 +51,14 @@ export default function ServicesPage() {
         description="Boston Hood & Duct provides Massachusetts Type I commercial kitchen hood and exhaust cleaning, residential and commercial HVAC air duct cleaning, and dryer vent cleaning across Massachusetts. Cleaner Air. Safer Kitchens. Total Fire Protection."
         image={serviceImages.kitchenHood}
         imageAlt="Commercial Exhaust and Air Duct Cleaning Services"
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services" },
+            ]}
+          />
+        }
       />
 
       {/* Services Detailed Breakdown */}

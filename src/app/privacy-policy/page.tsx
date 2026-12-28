@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { HeroBanner } from "@/components/ui/HeroBanner";
 import { BrandText } from "@/components/ui/BrandText";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -19,6 +20,14 @@ export default function PrivacyPolicyPage() {
         // badge="Legal & Compliance"
         title="Privacy Policy"
         description="Boston Hood & Duct commercial service privacy policy, data protection, and governance practices across Massachusetts."
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Privacy Policy" },
+            ]}
+          />
+        }
       >
         <Link
           href="/"

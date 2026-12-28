@@ -28,6 +28,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { serviceImages } from "@/data/serviceImages";
 import { BrandText } from "@/components/ui/BrandText";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: {
@@ -393,6 +394,14 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
+        </div>
+        <div className="relative z-10 mx-auto mt-8 max-w-7xl px-4 sm:px-6 lg:px-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "About" },
+            ]}
+          />
         </div>
       </section>
 

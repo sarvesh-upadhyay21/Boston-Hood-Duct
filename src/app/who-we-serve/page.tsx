@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { HeroBanner } from "@/components/ui/HeroBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { Accordion } from "@/components/ui/Accordion";
 import { serviceImages } from "@/data/serviceImages";
@@ -119,6 +120,14 @@ export default function WhoWeServePage() {
         description="From historic North End restaurants and bustling Seaport hotel kitchens to major medical centers, university dining commons, and high-rise apartment towers—Boston Hood & Duct provides certified NFPA 96 exhaust cleaning, air duct sanitization, and dryer vent fire safety."
         image={serviceImages.kitchenHood}
         imageAlt="Commercial Kitchen Hood & Duct Cleaning for Boston Facilities"
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Who We Serve" },
+            ]}
+          />
+        }
       />
 
       {/* Main Sector Explorer Section */}

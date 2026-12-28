@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { HeroBanner } from "@/components/ui/HeroBanner";
 import { BrandText } from "@/components/ui/BrandText";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Terms of Service",
@@ -19,6 +20,14 @@ export default function TermsOfServicePage() {
         // badge="Legal & Compliance"
         title="Terms of Service"
         description="Boston Hood & Duct commercial service terms, performance standards, and operational guidelines across Massachusetts."
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Terms of Service" },
+            ]}
+          />
+        }
       >
         <Link
           href="/"

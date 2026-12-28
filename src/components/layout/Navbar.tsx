@@ -8,7 +8,7 @@ import {
   Phone,
   Mail,
   MapPin,
-  Shield,
+  ShieldCheck,
   ChevronDown,
   Menu,
   X,
@@ -71,11 +71,41 @@ const servicesList = [
   },
 ];
 
+const serviceAreaLinks = [
+  {
+    name: "Boston & Greater Boston",
+    href: "/service-areas/boston-greater-boston/",
+    desc: "Boston neighborhoods, Cambridge, Somerville, and nearby cities",
+  },
+  {
+    name: "MetroWest & Central Massachusetts",
+    href: "/service-areas/metrowest-central-mass/",
+    desc: "Framingham, Natick, Worcester, Shrewsbury, and more",
+  },
+  {
+    name: "North Shore & Merrimack Valley",
+    href: "/service-areas/north-shore-merrimack-valley/",
+    desc: "Salem, Peabody, Lowell, Lawrence, and surrounding cities",
+  },
+  {
+    name: "South Shore & Southeastern Massachusetts",
+    href: "/service-areas/south-shore-southeastern-mass/",
+    desc: "Braintree, Weymouth, New Bedford, Plymouth, and Cape Cod",
+  },
+  {
+    name: "Western Massachusetts",
+    href: "/service-areas/western-massachusetts/",
+    desc: "Springfield, Northampton, Amherst, and Pittsfield",
+  },
+];
+
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isServiceAreasOpen, setIsServiceAreasOpen] = useState(false);
   const [isMobileServicesOpen, setIsMobileServicesOpen] = useState(false);
+  const [isMobileServiceAreasOpen, setIsMobileServiceAreasOpen] = useState(false);
   const pathname = usePathname();
   const isHome = pathname === "/" || pathname === "";
 
@@ -91,6 +121,7 @@ export function Navbar() {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Services", href: "/services", dropdownType: "services" },
+    { name: "Service Areas", href: "/service-areas", dropdownType: "serviceAreas" },
     { name: "Who We Serve", href: "/who-we-serve" },
     { name: "Blog", href: "/blog" },
   ];
@@ -240,6 +271,8 @@ export function Navbar() {
                                   ? "text-[#0B1F3A] hover:text-[#E11D2E] hover:bg-black/5"
                                   : "text-[#0B1F3A] hover:text-[#E11D2E] hover:bg-black/5"
                           )}
+                          aria-haspopup="true"
+                          aria-expanded={isServicesOpen}
                         >
                           <span>{link.name}</span>
                           <ChevronDown className={cn("w-4 h-4 transition-transform duration-200", isServicesOpen ? "rotate-180" : "")} />
@@ -247,31 +280,156 @@ export function Navbar() {
 
                         {/* Dropdown Menu */}
                         {isServicesOpen && (
-                          <div className="absolute top-full left-0 w-72 pt-2 z-50">
-                            <div className="bg-[#0B1F3A] border border-white/10 rounded-xl shadow-2xl p-2 backdrop-blur-xl">
-                              {servicesList.map((service) => {
-                                const Icon = service.icon;
-                                return (
+                          <div className="absolute left-1/2 top-full z-50 w-[min(90vw,720px)] -translate-x-1/2 pt-2">
+                            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(7,22,41,0.28)]">
+                              <div className="flex items-center justify-between gap-6 bg-[#0B1F3A] px-5 py-4 sm:px-6">
+                                  <div>
+                                    <p className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-red-400">
+                                      Boston Hood &amp; Duct
+                                    </p>
+                                    <h2 className="mt-1 text-base font-extrabold text-white">
+                                      Our Professional Services
+                                    </h2>
+                                    <p className="mt-1 text-xs text-slate-300">
+                                      Commercial kitchen, HVAC, and dryer exhaust cleaning
+                                    </p>
+                                  </div>
+                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
+                                    <ShieldCheck className="h-5 w-5 text-red-400" />
+                                  </div>
+                              </div>
+
+                              <div className="grid gap-x-4 gap-y-0 p-3 sm:grid-cols-2 sm:p-4">
+                                  {servicesList.map((service) => {
+                                    const Icon = service.icon;
+                                    return (
+                                      <Link
+                                        key={service.name}
+                                        href={service.href}
+                                        onClick={() => setIsServicesOpen(false)}
+                                        className="group flex min-h-16 items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2E]"
+                                      >
+                                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF0F1] text-[#E11D2E] transition-colors group-hover:bg-[#E11D2E] group-hover:text-white">
+                                          <Icon className="h-5 w-5" />
+                                        </span>
+                                        <span className="min-w-0">
+                                          <span className="block text-sm font-bold leading-snug text-[#334155] transition-colors group-hover:text-[#E11D2E]">
+                                            {service.name}
+                                          </span>
+                                          <span className="mt-1 block text-[11px] leading-snug text-slate-500">
+                                            {service.desc}
+                                          </span>
+                                        </span>
+                                      </Link>
+                                    );
+                                  })}
+                              </div>
+
+                              <div className="flex flex-col gap-2 border-t border-slate-100 bg-[#F8FAFC] px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                                  <span className="text-xs font-medium text-slate-500">
+                                    Professional cleaning and inspection across Massachusetts
+                                  </span>
                                   <Link
-                                    key={service.name}
-                                    href={service.href}
+                                    href="/services/"
                                     onClick={() => setIsServicesOpen(false)}
-                                    className="flex items-start gap-3 p-2.5 rounded-lg hover:bg-white/10 transition-colors group"
+                                    className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#E11D2E] hover:text-[#B91C2B]"
                                   >
-                                    <div className="w-8 h-8 rounded-lg bg-[#E11D2E]/20 text-[#E11D2E] flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-[#E11D2E] group-hover:text-white transition-colors">
-                                      <Icon className="w-4 h-4" />
-                                    </div>
-                                    <div>
-                                      <p className="text-sm font-semibold text-white group-hover:text-red-400 transition-colors">
-                                        {service.name}
-                                      </p>
-                                      <p className="text-xs text-slate-400 mt-0.5">
-                                        {service.desc}
-                                      </p>
-                                    </div>
+                                    View all services
+                                    <ArrowRight className="h-4 w-4" />
                                   </Link>
-                                );
-                              })}
+                              </div>
+                            </div>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  }
+
+                  if (link.dropdownType === "serviceAreas") {
+                    return (
+                      <div
+                        key={link.name}
+                        className="relative"
+                        onMouseEnter={() => setIsServiceAreasOpen(true)}
+                        onMouseLeave={() => setIsServiceAreasOpen(false)}
+                      >
+                        <Link
+                          href={link.href}
+                          className={cn(
+                            "px-3 py-2 rounded-lg text-sm font-bold transition-colors flex items-center gap-1.5 focus:outline-none",
+                            isActive
+                              ? "text-[#E11D2E]"
+                              : isScrolled
+                                ? "text-slate-700 hover:text-[#071629] hover:bg-slate-100"
+                                : "text-[#0B1F3A] hover:text-[#E11D2E] hover:bg-black/5"
+                          )}
+                          aria-haspopup="true"
+                          aria-expanded={isServiceAreasOpen}
+                        >
+                          <span>{link.name}</span>
+                          <ChevronDown
+                            className={cn(
+                              "w-4 h-4 transition-transform duration-200",
+                              isServiceAreasOpen && "rotate-180"
+                            )}
+                          />
+                        </Link>
+                        {isServiceAreasOpen && (
+                          <div className="absolute left-1/2 top-full z-50 w-[min(90vw,720px)] -translate-x-1/2 pt-2">
+                            <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-[0_24px_70px_rgba(7,22,41,0.28)]">
+                              <div className="flex items-center justify-between gap-6 bg-[#0B1F3A] px-5 py-4 sm:px-6">
+                                <div>
+                                  <p className="text-[10px] font-extrabold uppercase tracking-[0.24em] text-red-400">
+                                    Boston Hood &amp; Duct
+                                  </p>
+                                  <h2 className="mt-1 text-base font-extrabold text-white">
+                                    Explore Service Areas
+                                  </h2>
+                                  <p className="mt-1 text-xs text-slate-300">
+                                    Five main regions and their local sub-locations
+                                  </p>
+                                </div>
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
+                                  <ShieldCheck className="h-5 w-5 text-red-400" />
+                                </div>
+                              </div>
+
+                              <div className="grid gap-x-4 gap-y-0 p-3 sm:grid-cols-2 sm:p-4">
+                                {serviceAreaLinks.map((areaLink) => (
+                                  <Link
+                                    key={areaLink.name}
+                                    href={areaLink.href}
+                                    onClick={() => setIsServiceAreasOpen(false)}
+                                    className="group flex min-h-16 items-center gap-2.5 rounded-xl px-2.5 py-2 transition-colors hover:bg-[#F4F7FB] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E11D2E]"
+                                  >
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF0F1] text-[#E11D2E] transition-colors group-hover:bg-[#E11D2E] group-hover:text-white">
+                                      <MapPin className="h-5 w-5" />
+                                    </span>
+                                    <span className="min-w-0">
+                                      <span className="block text-sm font-bold leading-snug text-[#334155] transition-colors group-hover:text-[#E11D2E]">
+                                        {areaLink.name}
+                                      </span>
+                                      <span className="mt-1 block text-[11px] leading-snug text-slate-500">
+                                        {areaLink.desc}
+                                      </span>
+                                    </span>
+                                  </Link>
+                                ))}
+                              </div>
+
+                              <div className="flex flex-col gap-2 border-t border-slate-100 bg-[#F8FAFC] px-5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                                <span className="text-xs font-medium text-slate-500">
+                                  Boston · Greater Boston · Statewide Massachusetts
+                                </span>
+                                <Link
+                                  href="/service-areas/"
+                                  onClick={() => setIsServiceAreasOpen(false)}
+                                  className="inline-flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#E11D2E] hover:text-[#B91C2B]"
+                                >
+                                  View all locations
+                                  <ArrowRight className="h-4 w-4" />
+                                </Link>
+                              </div>
                             </div>
                           </div>
                         )}
@@ -304,36 +462,6 @@ export function Navbar() {
 
               {/* Desktop CTAs */}
               <div className="hidden md:flex items-center gap-4">
-                <div className="flex items-center gap-3">
-                  <a
-                    href="tel:+18578000890"
-                    className={cn(
-                      "group flex items-center gap-2.5 transition-all text-sm font-semibold px-3 py-1.5 rounded-xl border hover:shadow-md hover:-translate-y-0.5",
-                      isScrolled
-                        ? "bg-slate-50 border-slate-200/80 hover:bg-white text-slate-800"
-                        : isHome
-                          ? "bg-black/5 border-black/10 hover:bg-white text-[#0B1F3A]"
-                          : "bg-white/80 border-[#0B1F3A]/10 hover:bg-white text-[#0B1F3A]"
-                    )}
-                    title="Commercial Kitchen Hood Cleaning Direct Line"
-                  >
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-r from-[#E11D2E] to-[#C91424] text-white flex items-center justify-center shadow-md shadow-red-600/30">
-                      <Phone className="w-4 h-4" />
-                    </div>
-                    <div className="flex flex-col text-left">
-                      <span className={cn(
-                        "text-[10px] uppercase tracking-wider font-extrabold",
-                        "text-slate-500"
-                      )}>Direct Line</span>
-                      <span className={cn(
-                        "text-sm font-black",
-                        "text-[#071629]"
-                      )}>+1 (857) 800-0890</span>
-                    </div>
-                  </a>
-
-                </div>
-
                 <Button
                   href="/contact#contact-form"
                   variant="primary"
@@ -544,6 +672,81 @@ export function Navbar() {
                           </Link>
                         );
                       })}
+                    </div>
+                  </div>
+                </div>
+
+                {/* Collapsible Service Areas Section */}
+                <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.03]">
+                  <button
+                    type="button"
+                    onClick={() => setIsMobileServiceAreasOpen((prev) => !prev)}
+                    className="w-full flex items-center justify-between px-3.5 py-2.5 text-slate-200 hover:text-white hover:bg-white/[0.06] transition-colors focus:outline-none"
+                    aria-expanded={isMobileServiceAreasOpen}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-lg bg-red-500/15 border border-red-500/20 text-[#E11D2E] flex items-center justify-center">
+                        <MapPin className="w-4 h-4" />
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm font-semibold tracking-wide">Service Areas</span>
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">
+                          Massachusetts
+                        </span>
+                      </div>
+                    </div>
+                    <ChevronDown
+                      className={cn(
+                        "w-4 h-4 text-slate-400 transition-transform duration-300",
+                        isMobileServiceAreasOpen && "rotate-180 text-[#E11D2E]"
+                      )}
+                    />
+                  </button>
+                  <div
+                    className={cn(
+                      "overflow-hidden transition-all duration-300",
+                      isMobileServiceAreasOpen
+                        ? "max-h-96 opacity-100"
+                        : "max-h-0 opacity-0"
+                    )}
+                  >
+                    <div className="space-y-1 border-t border-white/5 bg-black/35 p-2">
+                      {[
+                        {
+                          name: "Boston & Greater Boston",
+                          href: "/service-areas/boston-greater-boston/",
+                        },
+                        {
+                          name: "MetroWest & Central Massachusetts",
+                          href: "/service-areas/metrowest-central-mass/",
+                        },
+                        {
+                          name: "North Shore & Merrimack Valley",
+                          href: "/service-areas/north-shore-merrimack-valley/",
+                        },
+                        {
+                          name: "South Shore & Southeastern MA",
+                          href: "/service-areas/south-shore-southeastern-mass/",
+                        },
+                        {
+                          name: "Western Massachusetts",
+                          href: "/service-areas/western-massachusetts/",
+                        },
+                        {
+                          name: "View all locations",
+                          href: "/service-areas/",
+                        },
+                      ].map((areaLink) => (
+                        <Link
+                          key={areaLink.name}
+                          href={areaLink.href}
+                          onClick={() => setIsMobileOpen(false)}
+                          className="flex items-center justify-between rounded-lg px-3 py-2.5 text-xs font-semibold text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                        >
+                          {areaLink.name}
+                          <ChevronRight className="h-4 w-4 text-slate-500" />
+                        </Link>
+                      ))}
                     </div>
                   </div>
                 </div>

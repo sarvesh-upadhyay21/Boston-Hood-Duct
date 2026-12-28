@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { blogPosts } from "@/data/blog";
 import { BlogArticleClient } from "@/components/blog/BlogArticleClient";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 type BlogDetailProps = {
   params: Promise<{ slug: string }>;
@@ -71,6 +72,15 @@ export default async function BlogDetailPage({ params }: BlogDetailProps) {
               />
             </div>
           )}
+          <div className="mt-8">
+            <Breadcrumbs
+              items={[
+                { label: "Home", href: "/" },
+                { label: "Blog", href: "/blog/" },
+                { label: post.title },
+              ]}
+            />
+          </div>
         </div>
       </header>
 

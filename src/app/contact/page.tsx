@@ -3,6 +3,7 @@ import { ContactForm } from "@/components/forms/ContactForm";
 import { serviceImages } from "@/data/serviceImages";
 import { Phone, Mail, MapPin, Clock, PhoneCall } from "lucide-react";
 import { HeroBanner } from "@/components/ui/HeroBanner";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export const metadata: Metadata = {
   title: "Contact Us & 24/7 Emergency Dispatch",
@@ -23,6 +24,14 @@ export default function ContactPage() {
         description="Have questions about your hood cleaning schedule, need an itemized quote, or facing a sudden inspection deadline? Our Boston dispatch is here to help 24/7."
         image={serviceImages.landingHero}
         imageAlt="Contact Boston Hood & Duct"
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Contact" },
+            ]}
+          />
+        }
       />
 
       {/* Main Contact Section */}

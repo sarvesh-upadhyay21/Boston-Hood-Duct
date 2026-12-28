@@ -14,6 +14,7 @@ export interface HeroBannerProps {
   imagePriority?: boolean;
   imageFit?: "cover" | "contain";
   className?: string;
+  breadcrumb?: React.ReactNode;
   children?: React.ReactNode;
 }
 
@@ -27,6 +28,7 @@ export function HeroBanner({
   imagePriority = true,
   imageFit = "cover",
   className,
+  breadcrumb,
   children,
 }: HeroBannerProps) {
   const badgeContent = (
@@ -148,6 +150,8 @@ export function HeroBanner({
             </p>
           </div>
         )}
+
+        {breadcrumb && <div className="mt-8">{breadcrumb}</div>}
       </div>
     </section>
   );

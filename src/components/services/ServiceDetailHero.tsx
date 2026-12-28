@@ -14,6 +14,7 @@ import {
 import { Button } from "@/components/ui/Button";
 import { HeroBanner } from "@/components/ui/HeroBanner";
 import { BrandText } from "@/components/ui/BrandText";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 
 export interface ServiceDetailHeroProps {
   title: string;
@@ -70,6 +71,15 @@ export function ServiceDetailHero({
         description={description}
         image={image}
         imageAlt={imageAlt || title}
+        breadcrumb={
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services/" },
+              { label: title },
+            ]}
+          />
+        }
       />
     );
   }
@@ -257,6 +267,15 @@ export function ServiceDetailHero({
               )}
             </div>
           </div>
+        </div>
+        <div className="mt-8">
+          <Breadcrumbs
+            items={[
+              { label: "Home", href: "/" },
+              { label: "Services", href: "/services/" },
+              { label: title },
+            ]}
+          />
         </div>
       </div>
     </section>
