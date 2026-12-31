@@ -32,7 +32,7 @@ export async function generateMetadata({
   if (region) {
     return {
       title: `${region.name} Hood & Exhaust Cleaning | Boston Hood & Duct`,
-      description: `Explore commercial kitchen hood and exhaust cleaning locations across ${region.name}. Find local service areas, corridors, and ZIP code coverage.`,
+      description: `Explore commercial kitchen hood and exhaust cleaning locations across ${region.name}. Find local areas, corridors, and ZIP code coverage.`,
       alternates: {
         canonical: `https://bostonhoodandduct.com/service-areas/${region.slug}/`,
       },
@@ -95,14 +95,15 @@ export default async function ServiceAreaLocationPage({
               Hood &amp; Exhaust Cleaning in {region.name}
             </h1>
             <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
-              {region.description} Select a sub-location below to view its
-              service corridors, ZIP codes, and local cleaning focus.
+              {region.description} Select a high-volume location below to open
+              its service detail page, or use the ZIP-code list for other
+              locations.
             </p>
             <div className="mt-8">
               <Breadcrumbs
                 items={[
                   { label: "Home", href: "/" },
-                  { label: "Service Areas", href: "/service-areas/" },
+                  { label: "Areas We Serve", href: "/service-areas/" },
                   { label: region.name },
                 ]}
               />
@@ -133,7 +134,7 @@ export default async function ServiceAreaLocationPage({
             className="inline-flex items-center gap-2 text-sm font-bold text-[#0B1F3A] hover:text-[#E11D2E]"
           >
             <ArrowLeft className="h-4 w-4" />
-            View all Massachusetts service areas
+            View all Massachusetts areas
           </Link>
         </div>
       </>
@@ -193,7 +194,7 @@ export default async function ServiceAreaLocationPage({
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Service Areas", href: "/service-areas/" },
+                { label: "Areas We Serve", href: "/service-areas/" },
                 ...(parentRegion
                   ? [
                       {
@@ -306,7 +307,7 @@ export default async function ServiceAreaLocationPage({
           <ArrowLeft className="h-4 w-4" />
           {parentRegion
             ? `Back to ${parentRegion.name}`
-            : "View all Massachusetts service areas"}
+            : "View all Massachusetts areas"}
         </Link>
       </div>
     </>

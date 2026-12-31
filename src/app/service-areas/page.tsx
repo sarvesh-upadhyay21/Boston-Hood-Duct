@@ -23,7 +23,7 @@ export default function ServiceAreasPage() {
             Boston · Greater Boston · Massachusetts
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-black leading-tight tracking-tight text-[#0B1F3A] sm:text-5xl">
-            Commercial Kitchen Hood &amp; Exhaust Cleaning Service Areas in
+            Commercial Kitchen Hood &amp; Exhaust Cleaning Areas We Serve in
             Massachusetts
           </h1>
           <p className="mt-5 max-w-3xl text-base leading-relaxed text-slate-600 sm:text-lg">
@@ -37,14 +37,14 @@ export default function ServiceAreasPage() {
             href="#main-regions"
             className="mt-7 inline-flex items-center gap-2 rounded-xl bg-[#E11D2E] px-5 py-3 font-bold text-white transition-colors hover:bg-[#B91C2B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B1F3A] focus-visible:ring-offset-2"
           >
-            Explore all 5 main regions
+            Explore all 19 areas
             <ArrowRight className="h-4 w-4" />
           </Link>
           <div className="mt-8">
             <Breadcrumbs
               items={[
                 { label: "Home", href: "/" },
-                { label: "Service Areas" },
+                { label: "Areas We Serve" },
               ]}
             />
           </div>
@@ -65,11 +65,11 @@ export default function ServiceAreasPage() {
               id="main-regions-heading"
               className="mt-2 text-2xl font-black text-[#0B1F3A] sm:text-3xl"
             >
-              Choose one of our 5 main locations
+              Choose one of our 19 Massachusetts areas
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Select a main region to see its sub-locations and local service
-              details.
+              Select a region to see its high-volume locations and ZIP-code
+              coverage.
             </p>
           </div>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">

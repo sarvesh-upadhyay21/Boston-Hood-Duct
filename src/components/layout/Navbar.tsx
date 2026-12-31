@@ -72,31 +72,25 @@ const servicesList = [
 ];
 
 const serviceAreaLinks = [
-  {
-    name: "Boston & Greater Boston",
-    href: "/service-areas/boston-greater-boston/",
-    desc: "Boston neighborhoods, Cambridge, Somerville, and nearby cities",
-  },
-  {
-    name: "MetroWest & Central Massachusetts",
-    href: "/service-areas/metrowest-central-mass/",
-    desc: "Framingham, Natick, Worcester, Shrewsbury, and more",
-  },
-  {
-    name: "North Shore & Merrimack Valley",
-    href: "/service-areas/north-shore-merrimack-valley/",
-    desc: "Salem, Peabody, Lowell, Lawrence, and surrounding cities",
-  },
-  {
-    name: "South Shore & Southeastern Massachusetts",
-    href: "/service-areas/south-shore-southeastern-mass/",
-    desc: "Braintree, Weymouth, New Bedford, Plymouth, and Cape Cod",
-  },
-  {
-    name: "Western Massachusetts",
-    href: "/service-areas/western-massachusetts/",
-    desc: "Springfield, Northampton, Amherst, and Pittsfield",
-  },
+  { name: "Boston", href: "/service-areas/boston/", desc: "Boston neighborhoods and ZIP coverage" },
+  { name: "Greater Boston (Inner Core)", href: "/service-areas/greater-boston-inner-core/", desc: "Inner-ring Greater Boston communities" },
+  { name: "North of Boston", href: "/service-areas/north-of-boston-route-128-and-i-93/", desc: "Route 128 and I-93 corridor" },
+  { name: "Northwest Suburbs", href: "/service-areas/northwest-suburbs-route-2-and-route-3/", desc: "Route 2 and Route 3 communities" },
+  { name: "North Shore", href: "/service-areas/north-shore/", desc: "North Shore coastal communities" },
+  { name: "Merrimack Valley", href: "/service-areas/merrimack-valley/", desc: "Merrimack Valley cities and towns" },
+  { name: "MetroWest", href: "/service-areas/metrowest/", desc: "MetroWest Massachusetts communities" },
+  { name: "South & Southwest Suburbs", href: "/service-areas/south-and-southwest-suburbs/", desc: "Southern and southwestern suburbs" },
+  { name: "South Shore", href: "/service-areas/south-shore/", desc: "South Shore communities" },
+  { name: "Brockton, Taunton & Attleboro", href: "/service-areas/brockton-taunton-and-attleboro-area/", desc: "Southeastern Massachusetts hub" },
+  { name: "South Coast", href: "/service-areas/south-coast/", desc: "South Coast cities and towns" },
+  { name: "Cape Cod", href: "/service-areas/cape-cod/", desc: "Cape Cod communities" },
+  { name: "Martha's Vineyard & Nantucket", href: "/service-areas/martha-s-vineyard-and-nantucket/", desc: "Island communities" },
+  { name: "Greater Worcester", href: "/service-areas/greater-worcester-and-blackstone-valley/", desc: "Worcester and Blackstone Valley" },
+  { name: "North Central Massachusetts", href: "/service-areas/north-central-massachusetts/", desc: "North Central Massachusetts communities" },
+  { name: "Greater Springfield", href: "/service-areas/greater-springfield/", desc: "Springfield area communities" },
+  { name: "Northampton & Amherst", href: "/service-areas/northampton-and-amherst-hampshire-county/", desc: "Hampshire County communities" },
+  { name: "Franklin County", href: "/service-areas/franklin-county/", desc: "Franklin County communities" },
+  { name: "The Berkshires", href: "/service-areas/the-berkshires/", desc: "Berkshire County communities" },
 ];
 
 export function Navbar() {
@@ -121,7 +115,7 @@ export function Navbar() {
     { name: "Home", href: "/" },
     { name: "About", href: "/about" },
     { name: "Services", href: "/services", dropdownType: "services" },
-    { name: "Service Areas", href: "/service-areas", dropdownType: "serviceAreas" },
+    { name: "Areas We Serve", href: "/service-areas", dropdownType: "serviceAreas" },
     { name: "Who We Serve", href: "/who-we-serve" },
     { name: "Blog", href: "/blog" },
   ];
@@ -383,10 +377,10 @@ export function Navbar() {
                                     Boston Hood &amp; Duct
                                   </p>
                                   <h2 className="mt-1 text-base font-extrabold text-white">
-                                    Explore Service Areas
+                                    Explore Areas We Serve
                                   </h2>
                                   <p className="mt-1 text-xs text-slate-300">
-                                    Five main regions and their local sub-locations
+                                    19 Massachusetts areas
                                   </p>
                                 </div>
                                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white">
@@ -676,7 +670,7 @@ export function Navbar() {
                   </div>
                 </div>
 
-                {/* Collapsible Service Areas Section */}
+                {/* Collapsible Areas We Serve Section */}
                 <div className="rounded-xl border border-white/10 overflow-hidden bg-white/[0.03]">
                   <button
                     type="button"
@@ -689,7 +683,7 @@ export function Navbar() {
                         <MapPin className="w-4 h-4" />
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold tracking-wide">Service Areas</span>
+                        <span className="text-sm font-semibold tracking-wide">Areas We Serve</span>
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-red-500/20 text-red-300 border border-red-500/30">
                           Massachusetts
                         </span>
@@ -706,32 +700,13 @@ export function Navbar() {
                     className={cn(
                       "overflow-hidden transition-all duration-300",
                       isMobileServiceAreasOpen
-                        ? "max-h-96 opacity-100"
+                        ? "max-h-[44rem] opacity-100"
                         : "max-h-0 opacity-0"
                     )}
                   >
                     <div className="space-y-1 border-t border-white/5 bg-black/35 p-2">
                       {[
-                        {
-                          name: "Boston & Greater Boston",
-                          href: "/service-areas/boston-greater-boston/",
-                        },
-                        {
-                          name: "MetroWest & Central Massachusetts",
-                          href: "/service-areas/metrowest-central-mass/",
-                        },
-                        {
-                          name: "North Shore & Merrimack Valley",
-                          href: "/service-areas/north-shore-merrimack-valley/",
-                        },
-                        {
-                          name: "South Shore & Southeastern MA",
-                          href: "/service-areas/south-shore-southeastern-mass/",
-                        },
-                        {
-                          name: "Western Massachusetts",
-                          href: "/service-areas/western-massachusetts/",
-                        },
+                        ...serviceAreaLinks,
                         {
                           name: "View all locations",
                           href: "/service-areas/",

@@ -18,7 +18,7 @@ export function ServiceAreasSection() {
             <SectionHeading
               title="Serving Boston, Greater Boston &amp;"
               highlightedText="Massachusetts Statewide"
-              description="Explore local commercial kitchen hood cleaning, exhaust duct degreasing, and NFPA 96 inspection service areas."
+              description="Explore local commercial kitchen hood cleaning, exhaust duct degreasing, and NFPA 96 inspection coverage."
             />
           </div>
           <div className="rounded-2xl border border-red-200/80 bg-red-50 p-5 lg:col-span-4">

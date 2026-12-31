@@ -27,7 +27,7 @@ const FAQ_KNOWLEDGE_BASE = [
     keywords: ["service", "services", "offer", "what do you do", "hood", "duct", "clean"],
     answer:
       "We specialize in:\n• Commercial Kitchen Hood & Exhaust Cleaning (Type I hoods, plenums, vertical/horizontal ducts)\n• Rooftop Exhaust Fan Degreasing & Hinge Kit Installations\n• HVAC Air Duct Cleaning & Sanitization (Commercial & Residential)\n• Commercial Dryer Vent Cleaning & Lint Remediation\n• NFPA 96 Fire Inspection Compliance & Official Stickers",
-    quickReplies: ["Get a Quote", "Emergency Dispatch", "Service Areas"],
+    quickReplies: ["Get a Quote", "Emergency Dispatch", "Areas We Serve"],
   },
   {
     keywords: ["cost", "price", "pricing", "rate", "quote", "how much", "estimate"],

@@ -29,9 +29,12 @@ export function ServiceAreaCard({
       </p>
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-        <span className="text-xs font-semibold text-slate-500">
-          {location.zipCodes.length} ZIP {location.zipCodes.length === 1 ? "code" : "codes"}
-        </span>
+        <div className="text-xs font-semibold text-slate-500">
+          <span className="block">{location.foodServiceCount}+ establishments</span>
+          <span className="mt-1 block">
+            ZIP {location.zipCodes.join(", ")}
+          </span>
+        </div>
         <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0B1F3A] group-hover:text-[#E11D2E]">
           View area
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
