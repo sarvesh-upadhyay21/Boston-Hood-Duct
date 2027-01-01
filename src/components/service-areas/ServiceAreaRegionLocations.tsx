@@ -21,7 +21,7 @@ export function ServiceAreaRegionLocations({
           id={`${region.slug}-sub-locations-heading`}
           className="text-lg font-extrabold text-[#0B1F3A]"
         >
-          High-volume areas
+          Featured service areas
         </h3>
         <span className="rounded-full border border-slate-200 bg-white px-3 py-1 text-xs font-bold text-slate-600">
           {locations.length} {locations.length === 1 ? "location" : "locations"}
@@ -35,7 +35,7 @@ export function ServiceAreaRegionLocations({
         </div>
       ) : (
         <p className="rounded-2xl border border-slate-200 bg-slate-50 p-5 text-sm text-slate-600">
-          This region has no 100+ establishment areas; see the ZIP-code list below.
+          See the ZIP-code list below for coverage in this region.
         </p>
       )}
 

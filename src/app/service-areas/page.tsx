@@ -68,7 +68,7 @@ export default function ServiceAreasPage() {
               Choose one of our 19 Massachusetts areas
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-slate-600 sm:text-base">
-              Select a region to see its high-volume locations and ZIP-code
+              Select a region to see its featured locations and ZIP-code
               coverage.
             </p>
           </div>

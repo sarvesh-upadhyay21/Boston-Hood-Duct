@@ -8,7 +8,7 @@ export interface ServiceAreaLocation {
   corridors: string[];
   zipCodes: string[];
   focus: string;
-  foodServiceCount: string;
+  foodServiceCount: string | null;
   regionSlug: string;
 }
 
@@ -57,8 +57,8 @@ export const serviceAreaRegions: ServiceAreaRegion[] = [
     slug: "boston",
     name: "Boston",
     description: "Commercial kitchen hood and exhaust cleaning coverage across Boston.",
-    locationSlugs: ["allston","back-bay","bay-village","beacon-hill","chinatown","dorchester","downtown-financial-district","east-boston","fenway-kenmore","north-end","seaport-district","south-end"],
-    compactLocations: [{name:"Brighton",zipCodes:["02135"],count:"98"},{name:"Charlestown",zipCodes:["02129"],count:"38"},{name:"Hyde Park",zipCodes:["02136"],count:"29"},{name:"Jamaica Plain",zipCodes:["02130"],count:"82"},{name:"Mattapan",zipCodes:["02126"],count:"43"},{name:"Mission Hill",zipCodes:["02120"],count:"26"},{name:"Roslindale",zipCodes:["02131"],count:"58"},{name:"Roxbury",zipCodes:["02119","02120"],count:"64"},{name:"South Boston",zipCodes:["02127"],count:"87"},{name:"West End",zipCodes:["02114"],count:"80"},{name:"West Roxbury",zipCodes:["02132"],count:"56"}],
+    locationSlugs: ["boston-ma","allston","brighton","jamaica-plain","south-boston","west-end","back-bay","bay-village","beacon-hill","chinatown","dorchester","downtown-financial-district","east-boston","fenway-kenmore","north-end","seaport-district","south-end"],
+    compactLocations: [{name:"Charlestown",zipCodes:["02129"],count:"38"},{name:"Hyde Park",zipCodes:["02136"],count:"29"},{name:"Mattapan",zipCodes:["02126"],count:"43"},{name:"Mission Hill",zipCodes:["02120"],count:"26"},{name:"Roslindale",zipCodes:["02131"],count:"58"},{name:"Roxbury",zipCodes:["02119","02120"],count:"64"},{name:"West Roxbury",zipCodes:["02132"],count:"56"}],
   },
   {
     slug: "greater-boston-inner-core",
@@ -120,8 +120,8 @@ export const serviceAreaRegions: ServiceAreaRegion[] = [
     slug: "brockton-taunton-and-attleboro-area",
     name: "Brockton, Taunton & Attleboro Area",
     description: "Commercial kitchen hood and exhaust cleaning coverage across Brockton, Taunton & Attleboro Area.",
-    locationSlugs: ["brockton"],
-    compactLocations: [{name:"Attleboro",zipCodes:["02703"],count:"92"},{name:"Avon",zipCodes:["02322"],count:"17"},{name:"Berkley",zipCodes:["02779"],count:"8"},{name:"Bridgewater",zipCodes:["02324"],count:"47"},{name:"Carver",zipCodes:["02330"],count:"20"},{name:"Dighton",zipCodes:["02715","02764"],count:"5–7"},{name:"East Bridgewater",zipCodes:["02333"],count:"27"},{name:"Easton",zipCodes:["02356","02375"],count:"44"},{name:"Halifax",zipCodes:["02338"],count:"11"},{name:"Lakeville",zipCodes:["02347"],count:"14"},{name:"Mansfield",zipCodes:["02048"],count:"53"},{name:"Middleborough",zipCodes:["02346"],count:"42"},{name:"North Attleborough",zipCodes:["02760","02763"],count:"67"},{name:"Norton",zipCodes:["02766"],count:"31"},{name:"Plympton",zipCodes:["02367"],count:"0–2"},{name:"Raynham",zipCodes:["02767"],count:"57"},{name:"Rehoboth",zipCodes:["02769"],count:"18"},{name:"Seekonk",zipCodes:["02771"],count:"63"},{name:"Taunton",zipCodes:["02027"],count:"1"},{name:"West Bridgewater",zipCodes:["02379"],count:"30"}],
+    locationSlugs: ["brockton","taunton"],
+    compactLocations: [{name:"Attleboro",zipCodes:["02703"],count:"92"},{name:"Avon",zipCodes:["02322"],count:"17"},{name:"Berkley",zipCodes:["02779"],count:"8"},{name:"Bridgewater",zipCodes:["02324"],count:"47"},{name:"Carver",zipCodes:["02330"],count:"20"},{name:"Dighton",zipCodes:["02715","02764"],count:"5–7"},{name:"East Bridgewater",zipCodes:["02333"],count:"27"},{name:"Easton",zipCodes:["02356","02375"],count:"44"},{name:"Halifax",zipCodes:["02338"],count:"11"},{name:"Lakeville",zipCodes:["02347"],count:"14"},{name:"Mansfield",zipCodes:["02048"],count:"53"},{name:"Middleborough",zipCodes:["02346"],count:"42"},{name:"North Attleborough",zipCodes:["02760","02763"],count:"67"},{name:"Norton",zipCodes:["02766"],count:"31"},{name:"Plympton",zipCodes:["02367"],count:"0–2"},{name:"Raynham",zipCodes:["02767"],count:"57"},{name:"Rehoboth",zipCodes:["02769"],count:"18"},{name:"Seekonk",zipCodes:["02771"],count:"63"},{name:"West Bridgewater",zipCodes:["02379"],count:"30"}],
   },
   {
     slug: "south-coast",
@@ -738,6 +738,72 @@ export const serviceAreaLocations: ServiceAreaLocation[] = [
     focus: "Commercial kitchen hood cleaning, exhaust duct degreasing, and NFPA 96 inspection support in Pittsfield.",
     foodServiceCount: "123",
     regionSlug: "the-berkshires",
+  },
+  {
+    slug: "boston-ma",
+    name: "Boston",
+    phase: 1,
+    type: "City",
+    corridors: ["North End and Downtown", "Back Bay, South End and Fenway", "Chinatown and Seaport", "Dorchester, Allston and East Boston"],
+    zipCodes: [],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in Boston, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: null,
+    regionSlug: "boston",
+  },
+  {
+    slug: "brighton",
+    name: "Brighton",
+    phase: 1,
+    type: "Neighborhood",
+    corridors: ["Washington Street", "Market Street", "Commonwealth Avenue and Cleveland Circle", "Guest Street and Western Avenue"],
+    zipCodes: ["02135"],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in Brighton, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: "98",
+    regionSlug: "boston",
+  },
+  {
+    slug: "jamaica-plain",
+    name: "Jamaica Plain",
+    phase: 1,
+    type: "Neighborhood",
+    corridors: ["Centre Street", "South Street", "Washington Street", "Hyde and Jackson Squares"],
+    zipCodes: ["02130"],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in Jamaica Plain, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: "82",
+    regionSlug: "boston",
+  },
+  {
+    slug: "south-boston",
+    name: "South Boston",
+    phase: 1,
+    type: "Neighborhood",
+    corridors: ["West Broadway", "East Broadway", "Dorchester Street", "Day Boulevard and Castle Island"],
+    zipCodes: ["02127"],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in South Boston, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: "87",
+    regionSlug: "boston",
+  },
+  {
+    slug: "west-end",
+    name: "West End",
+    phase: 1,
+    type: "Neighborhood",
+    corridors: ["Causeway Street", "Canal Street", "Friend and Portland Streets", "Cambridge Street"],
+    zipCodes: ["02114"],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in the West End, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: "80",
+    regionSlug: "boston",
+  },
+  {
+    slug: "taunton",
+    name: "Taunton",
+    phase: 4,
+    type: "City",
+    corridors: ["Main Street and Taunton Green", "Broadway (Route 138)", "Winthrop Street (Route 44)", "County Street (Route 140)"],
+    zipCodes: ["02718", "02780"],
+    focus: "One call for hood cleaning, fire extinguisher and suppression inspections in Taunton, MA. We keep your tracker and records current. Free quote.",
+    foodServiceCount: "1",
+    regionSlug: "brockton-taunton-and-attleboro-area",
   },
 ];
 

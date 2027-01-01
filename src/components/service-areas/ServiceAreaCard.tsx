@@ -7,6 +7,9 @@ export function ServiceAreaCard({
 }: {
   location: ServiceAreaLocation;
 }) {
+  const count = location.foodServiceCount;
+  const showCount = count !== null && Number.parseInt(count, 10) >= 100;
+
   return (
     <Link
       href={`/service-areas/${location.slug}/`}
@@ -30,9 +33,13 @@ export function ServiceAreaCard({
 
       <div className="mt-auto flex items-center justify-between gap-3 pt-5">
         <div className="text-xs font-semibold text-slate-500">
-          <span className="block">{location.foodServiceCount}+ establishments</span>
+          {showCount && (
+            <span className="block">
+              {count}{/^\d+$/.test(count) ? "+" : ""} establishments
+            </span>
+          )}
           <span className="mt-1 block">
-            ZIP {location.zipCodes.join(", ")}
+            {location.zipCodes.length ? "ZIP " + location.zipCodes.join(", ") : "All Boston ZIP codes"}
           </span>
         </div>
         <span className="inline-flex items-center gap-1 text-xs font-extrabold text-[#0B1F3A] group-hover:text-[#E11D2E]">

@@ -1,0 +1,55 @@
+
+.detail { container-type:inline-size; background:#fff; color:#12233d; font-size:17px; line-height:1.6 }
+.detail * { box-sizing:border-box; min-width:0 }
+.detail section { padding:40px 20px; max-width:1160px; margin:0 auto }
+.detail h1,.detail h2,.detail h3 { font-family:var(--font-heading); line-height:1.12; letter-spacing:-.02em; margin:0; text-wrap:balance; color:inherit }
+.detail h1 { font-size:33px; font-weight:800 }
+.detail h2 { font-size:27px; font-weight:800; margin-bottom:14px }
+.detail h3 { font-size:18px; font-weight:700; line-height:1.3; letter-spacing:0 }
+.detail p { margin:0 0 16px; max-width:64ch }
+.detail a { color:#b9101f }
+.detail .hero { background:#071629; color:#fff }
+.detail .hero a:not(.button) { color:#fff }
+.detail .crumb { font-size:14px; margin-bottom:18px; color:#c3cede }
+.detail .lead { font-size:18px; margin:16px 0 0; color:#e4eaf3 }
+.detail .btns { display:flex; flex-wrap:wrap; gap:12px; margin-top:22px }
+.detail .button { display:inline-flex; align-items:center; justify-content:center; min-height:50px; padding:10px 22px; border-radius:8px; font-weight:700; text-decoration:none; background:#d3172a; color:#fff }
+.detail .button.secondary { background:#fff; color:#071629 }
+.detail a:focus-visible { outline:3px solid #ff8a94; outline-offset:3px }
+.detail figure { margin:28px 0 0 }
+.detail figure img { display:block; width:100%; aspect-ratio:4/3; height:auto; object-fit:cover; border-radius:10px }
+.detail figcaption { font-size:13px; line-height:1.4; margin-top:8px; color:#c3cede }
+.detail .pack { display:grid; gap:26px 32px; list-style:none; padding:0; margin:24px 0 0 }
+.detail .pack li { border-top:3px solid #d3172a; padding-top:14px }
+.detail .pack p { margin:6px 0 0; font-size:16px }
+.detail .when { display:block; font:800 23px/1.2 var(--font-heading); letter-spacing:-.01em; color:#b9101f; margin-bottom:6px }
+.detail .streets { display:grid; gap:18px 40px; list-style:none; padding:0; margin:20px 0 0 }
+.detail .streets li { border-top:1px solid #c2cddd; padding-top:12px }
+.detail .streets p { margin:3px 0 0 }
+.detail .tint { background:#eef3fa }
+.detail .two { display:grid; gap:28px }
+.detail table { width:100%; border-collapse:collapse; font-size:16px; background:#fff }
+.detail caption { text-align:left; font-size:14px; padding-bottom:8px }
+.detail th,.detail td { text-align:left; padding:12px 10px; border-bottom:1px solid #c2cddd; vertical-align:top }
+.detail td:last-child { font-weight:700 }
+.detail .ok { color:#14653a }
+.detail .soon { color:#b9101f }
+.detail .tag { display:block; font-size:14px; font-weight:600; color:#b9101f }
+.detail .src { font-size:14px; margin-top:14px }
+.detail .faq h3 { margin-top:22px; margin-bottom:6px }
+@container(min-width:620px) { .detail .pack,.detail .streets { grid-template-columns:1fr 1fr }
+ }
+@container(min-width:860px) { .detail section { padding:60px 40px }
+.detail h1 { font-size:44px }
+.detail h2 { font-size:33px }
+.detail .hero .layout { display:grid; grid-template-columns:1.1fr 1fr; gap:48px; align-items:center }
+.detail figure { margin:0 }
+.detail .two { grid-template-columns:1fr 1fr; gap:56px }
+.detail .pack { grid-template-columns:repeat(4,1fr) }
+ }
+
+.detail .hero { padding-top: 108px; }
+.detail a:not(.button) { text-decoration: underline; text-underline-offset: 3px; }
+.detail a:hover { opacity: .85; }
+.detail .faq { padding-top: 0; }
+.detail td, .detail figcaption { overflow-wrap: anywhere; }
